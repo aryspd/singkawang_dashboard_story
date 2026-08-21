@@ -1,0 +1,21 @@
+{
+"type": "FeatureCollection",
+"name": "jarak_mill_pod",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD 3", "Jarak": 6.8 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.056636300000022, 1.011111013000061 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Darmex Agro", "Jarak": 8.86 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.168347013000073, 0.936692211000037 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD Sugiat", "Jarak": 13.78 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.111635172440572, 0.872596596833366 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Karyasukses Primautama", "Jarak": 21.79 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.307632946794371, 1.038170376033658 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Rana Westu Kencana", "Jarak": 27.88 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.318333, 1.145893707574526 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Sebawi", "Jarak": 32.2 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.224648991996347, 1.267071840853681 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Mitra Utama Bintang", "Jarak": 44.13 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.385274311532612, 1.290151975602223 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Mitra Abadimas Sejahtera", "Jarak": 41.14 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.437286161698239, 1.181263945018039 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Sarana Esa Cita", "Jarak": 49.75 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.383383536055362, 1.357732946835277 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD 4", "Jarak": 22.71 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.183368172000058, 0.803184367000028 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD 5", "Jarak": 23.97 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 109.000872258000072, 0.813957736000021 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD 2", "Jarak": 28.24 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 108.977390143000022, 0.783276759000046 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "PT. Patiware", "Jarak": 34.37 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 108.942462265000074, 0.740077781000025 ] ] ] } },
+{ "type": "Feature", "properties": { "id": 0, "Nama": "POD 1", "Jarak": 41.25 }, "geometry": { "type": "MultiLineString", "coordinates": [ [ [ 109.116110744329418, 0.99712816620831 ], [ 108.991111408000037, 0.64598514000005 ] ] ] } }
+]
+}

@@ -1,0 +1,257 @@
+{
+  "overview": {
+    "jumlah_kelurahan": 5,
+    "luas_administrasi_ha": 22039.29,
+    "luas_forest_ha": 5956.29,
+    "luas_planted_ha": 3023.14,
+    "luas_deforestasi_ha": 1364.14,
+    "jumlah_mill_pod": 14,
+    "jumlah_mill": 8,
+    "jumlah_pod": 6,
+    "buffer_km": 50,
+    "kelurahan_terluas": "Maya Sopa",
+    "kelurahan_terluas_ha": 10269.55,
+    "deforestasi_tertinggi_tahun": "2023",
+    "deforestasi_tertinggi_ha": 505.01,
+    "planted_tertinggi_tahun": "2025",
+    "planted_tertinggi_ha": 738.63,
+    "lokasi_terdekat": "POD 3",
+    "jarak_terdekat_km": 6.8,
+    "center": [
+      0.9169873136,
+      109.0927326508
+    ]
+  },
+  "kelurahan": [
+    {
+      "nama": "Maya Sopa",
+      "luas_ha": 10269.55
+    },
+    {
+      "nama": "Nyarumkop",
+      "luas_ha": 4759.25
+    },
+    {
+      "nama": "Pajintan",
+      "luas_ha": 3532.34
+    },
+    {
+      "nama": "Bagak Sahwa",
+      "luas_ha": 2103.4
+    },
+    {
+      "nama": "Sanggau Kulor",
+      "luas_ha": 1374.74
+    }
+  ],
+  "deforestasi_tahunan": [
+    {
+      "tahun": "2016",
+      "luas_ha": 5.26
+    },
+    {
+      "tahun": "2017",
+      "luas_ha": 2.23
+    },
+    {
+      "tahun": "2018",
+      "luas_ha": 23.85
+    },
+    {
+      "tahun": "2019",
+      "luas_ha": 13.77
+    },
+    {
+      "tahun": "2020",
+      "luas_ha": 38.73
+    },
+    {
+      "tahun": "2021",
+      "luas_ha": 155.53
+    },
+    {
+      "tahun": "2022",
+      "luas_ha": 81.67
+    },
+    {
+      "tahun": "2023",
+      "luas_ha": 505.01
+    },
+    {
+      "tahun": "2024",
+      "luas_ha": 234.76
+    },
+    {
+      "tahun": "2025",
+      "luas_ha": 33.13
+    },
+    {
+      "tahun": "2026",
+      "luas_ha": 270.21
+    }
+  ],
+  "planted_tahunan": [
+    {
+      "tahun": "2008",
+      "luas_ha": 1.32
+    },
+    {
+      "tahun": "2009",
+      "luas_ha": 31.73
+    },
+    {
+      "tahun": "2010",
+      "luas_ha": 3.76
+    },
+    {
+      "tahun": "2011",
+      "luas_ha": 159.27
+    },
+    {
+      "tahun": "2012",
+      "luas_ha": 37.69
+    },
+    {
+      "tahun": "2013",
+      "luas_ha": 18.09
+    },
+    {
+      "tahun": "2014",
+      "luas_ha": 265.55
+    },
+    {
+      "tahun": "2015",
+      "luas_ha": 58.0
+    },
+    {
+      "tahun": "2016",
+      "luas_ha": 357.62
+    },
+    {
+      "tahun": "2017",
+      "luas_ha": 86.94
+    },
+    {
+      "tahun": "2018",
+      "luas_ha": 200.35
+    },
+    {
+      "tahun": "2019",
+      "luas_ha": 135.5
+    },
+    {
+      "tahun": "2020",
+      "luas_ha": 120.48
+    },
+    {
+      "tahun": "2021",
+      "luas_ha": 74.35
+    },
+    {
+      "tahun": "2022",
+      "luas_ha": 153.07
+    },
+    {
+      "tahun": "2023",
+      "luas_ha": 74.03
+    },
+    {
+      "tahun": "2024",
+      "luas_ha": 189.91
+    },
+    {
+      "tahun": "2025",
+      "luas_ha": 738.63
+    },
+    {
+      "tahun": "2026",
+      "luas_ha": 316.86
+    }
+  ],
+  "planted_actor": [
+    {
+      "actor": "Independent Small Holder",
+      "luas_ha": 1267.17
+    },
+    {
+      "actor": "Outgrower",
+      "luas_ha": 1145.58
+    },
+    {
+      "actor": "Company",
+      "luas_ha": 610.4
+    }
+  ],
+  "deforestasi_tipe": [
+    {
+      "tipe": "Peat Forest",
+      "luas_ha": 1009.88
+    },
+    {
+      "tipe": "Forest",
+      "luas_ha": 226.79
+    },
+    {
+      "tipe": "Peat",
+      "luas_ha": 127.47
+    }
+  ],
+  "jarak_mill_pod": [
+    {
+      "nama": "POD 3",
+      "jarak_km": 6.8
+    },
+    {
+      "nama": "PT. Darmex Agro",
+      "jarak_km": 8.86
+    },
+    {
+      "nama": "POD Sugiat",
+      "jarak_km": 13.78
+    },
+    {
+      "nama": "PT. Karyasukses Primautama",
+      "jarak_km": 21.79
+    },
+    {
+      "nama": "POD 4",
+      "jarak_km": 22.71
+    },
+    {
+      "nama": "POD 5",
+      "jarak_km": 23.97
+    },
+    {
+      "nama": "PT. Rana Westu Kencana",
+      "jarak_km": 27.88
+    },
+    {
+      "nama": "POD 2",
+      "jarak_km": 28.24
+    },
+    {
+      "nama": "PT. Sebawi",
+      "jarak_km": 32.2
+    },
+    {
+      "nama": "PT. Patiware",
+      "jarak_km": 34.37
+    },
+    {
+      "nama": "PT. Mitra Abadimas Sejahtera",
+      "jarak_km": 41.14
+    },
+    {
+      "nama": "POD 1",
+      "jarak_km": 41.25
+    },
+    {
+      "nama": "PT. Mitra Utama Bintang",
+      "jarak_km": 44.13
+    },
+    {
+      "nama": "PT. Sarana Esa Cita",
+      "jarak_km": 49.75
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% block title %}Story | Jejak Perubahan Lanskap Singkawang Timur{% endblock %}
+{% block content %}
+<header class="story-hero" id="story-top">
+  <div class="story-hero-shade"></div>
+  <div class="container position-relative z-2 story-hero-content">
+    <div class="story-eyebrow">STORY MAP • SINGKAWANG TIMUR</div>
+    <h1>Jejak perubahan<br><span>lanskap Singkawang Timur</span></h1>
+    <p>Menelusuri kondisi hutan, deforestasi, perkembangan area planted, kedekatan Mill/POD, dan konteks isu lapangan melalui satu alur cerita berbasis data spasial.</p>
+    <div class="story-hero-actions">
+      <a href="#story-start" class="btn btn-light btn-lg">Mulai Cerita ↓</a>
+      <a href="{{ url_for('map_page') }}" class="btn btn-outline-light btn-lg">Buka Peta Eksploratif</a>
+    </div>
+    <div class="story-hero-facts" id="heroFacts">
+      <div><strong>5</strong><span>kelurahan</span></div>
+      <div><strong>22 ribu ha</strong><span>wilayah studi</span></div>
+      <div><strong>2016–2026</strong><span>jejak deforestasi</span></div>
+      <div><strong>19 foto</strong><span>temuan lapangan</span></div>
+    </div>
+  </div>
+  <a href="#story-start" class="scroll-indicator" aria-label="Mulai scroll"><span></span>scroll untuk menelusuri</a>
+</header>
+
+<div class="story-progress" aria-label="Navigasi bab">
+  <a href="#chapter-overview" data-progress="overview" class="active"><span>01</span><em>Wilayah</em></a>
+  <a href="#chapter-forest" data-progress="forest"><span>02</span><em>Forest</em></a>
+  <a href="#chapter-deforestasi" data-progress="deforestasi"><span>03</span><em>Deforestasi</em></a>
+  <a href="#chapter-planted" data-progress="planted"><span>04</span><em>Planted</em></a>
+  <a href="#chapter-temporal" data-progress="temporal"><span>05</span><em>Citra</em></a>
+  <a href="#chapter-mill" data-progress="mill"><span>06</span><em>Mill/POD</em></a>
+  <a href="#chapter-context" data-progress="context"><span>07</span><em>Konteks</em></a>
+  <a href="#chapter-field" data-progress="field"><span>08</span><em>Lapangan</em></a>
+  <a href="#chapter-conclusion" data-progress="conclusion"><span>09</span><em>Temuan</em></a>
+</div>
+
+<main id="story-start" class="story-scrolly">
+  <section class="story-copy" aria-label="Narasi dashboard">
+    <article class="story-step active" id="chapter-overview" data-scene="overview">
+      <div class="story-card">
+        <div class="chapter-no">01 — LANDSCAPE OVERVIEW</div>
+        <h2>Satu wilayah, lima kelurahan, satu cerita perubahan.</h2>
+        <p>Wilayah studi mencakup Bagak Sahwa, Maya Sopa, Nyarumkop, Pajintan, dan Sanggau Kulor di Kecamatan Singkawang Timur. Seluruh layer berikut dibaca dalam batas administrasi yang sama agar perubahan lanskap dapat dibandingkan secara konsisten.</p>
+        <div class="story-kpi-grid" id="overviewKpis"></div>
+        <p class="story-note"><strong>Maya Sopa</strong> merupakan kelurahan terluas di dalam data administrasi yang digunakan.</p>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-forest" data-scene="forest">
+      <div class="story-card">
+        <div class="chapter-no">02 — FOREST</div>
+        <h2>Hutan menjadi titik awal membaca lanskap.</h2>
+        <p>Layer forest memperlihatkan kawasan yang masih teridentifikasi sebagai <em>Forest</em> maupun <em>Peat Forest</em>. Data ini menjadi kondisi acuan untuk membaca area yang kemudian mengalami perubahan tutupan.</p>
+        <div class="big-number"><strong id="forestArea">5.956,29</strong><span>hektare forest terpetakan</span></div>
+        <div class="story-callout">Pada bab ini peta menonjolkan <strong>batas administrasi + forest</strong>. Kartu foto di atas peta juga mulai menampilkan dokumentasi lapangan yang relevan dengan tepi hutan, kanal, dan batas tutupan.</div>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-deforestasi" data-scene="deforestasi">
+      <div class="story-card">
+        <div class="chapter-no">03 — DEFORESTASI</div>
+        <h2>2023 menjadi tahun dengan luas deforestasi tertinggi dalam data.</h2>
+        <p>Dari rangkaian 2016–2026, luas deforestasi tahunan tertinggi tercatat pada <strong>2023</strong>. Ketika bab ini aktif, peta menyaring polygon deforestasi tahun tersebut agar lokasinya dapat dilihat secara langsung.</p>
+        <div class="big-number danger"><strong id="defPeak">505,01</strong><span>hektare • tahun 2023</span></div>
+        <div class="mini-bars" id="deforestasiBars" aria-label="Grafik mini deforestasi tahunan"></div>
+        <p class="story-note">Pola spasial menunjukkan lokasi perubahan, tetapi tidak dengan sendirinya membuktikan penyebab perubahan tersebut.</p>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-planted" data-scene="planted">
+      <div class="story-card">
+        <div class="chapter-no">04 — PLANTED</div>
+        <h2>Perkembangan planted mencapai puncak tahunan pada 2025.</h2>
+        <p>Area planted dikelompokkan berdasarkan periode dan aktor. Pada data yang digunakan, penambahan planted tertinggi terjadi pada <strong>2025</strong>. Peta pada bab ini menampilkan planted 2025 di atas citra tahun yang sama.</p>
+        <div class="big-number planted"><strong id="plantPeak">738,63</strong><span>hektare • planted 2025</span></div>
+        <div class="actor-stack" id="actorStack"></div>
+        <p class="story-note">Aktor terbesar berdasarkan akumulasi luas planted adalah <strong>Independent Small Holder</strong>, disusul Outgrower dan Company.</p>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-temporal" data-scene="temporal">
+      <div class="story-card story-card-dark">
+        <div class="chapter-no">05 — MELIHAT DARI LANGIT</div>
+        <h2>Geser waktu, bukan hanya layer.</h2>
+        <p>Citra historis membantu memeriksa bagaimana rupa lanskap pada tahun berbeda. Gunakan tombol di bawah atau jalankan replay untuk berpindah dari Wayback 2015 hingga citra terkini.</p>
+        <div class="imagery-replay">
+          <button class="imagery-year active" data-basemap="Wayback 2015">2015</button>
+          <button class="imagery-year" data-basemap="Wayback 2020">2020</button>
+          <button class="imagery-year" data-basemap="Wayback 2023">2023</button>
+          <button class="imagery-year" data-basemap="Wayback 2025">2025</button>
+          <button class="imagery-year" data-basemap="Google Satellite (Current)">Current</button>
+        </div>
+        <button class="btn btn-light btn-sm mt-3" id="storyReplay">▶ Putar citra otomatis</button>
+        <p class="story-note text-white-50 mt-3">Citra digunakan sebagai konteks visual. Interpretasi perubahan tetap perlu mempertimbangkan resolusi, tanggal akuisisi, dan verifikasi lapangan.</p>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-mill" data-scene="mill">
+      <div class="story-card">
+        <div class="chapter-no">06 — MILL & POD</div>
+        <h2>Seberapa dekat lokasi kasus dengan simpul rantai pasok?</h2>
+        <p>Data mencatat <strong>8 Mill</strong> dan <strong>6 POD</strong> dalam jangkauan analisis. Garis pada peta menghubungkan lokasi kasus dengan setiap Mill/POD, sementara buffer 50 km menunjukkan lingkup analisis spasial.</p>
+        <div class="distance-feature">
+          <span>Titik terdekat</span>
+          <strong>POD 3</strong>
+          <b>6,80 km</b>
+        </div>
+        <div class="distance-list" id="distanceList"></div>
+        <p class="story-note">Kedekatan spasial adalah indikator untuk penyaringan awal, <strong>bukan bukti hubungan sebab-akibat</strong>.</p>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-context" data-scene="context">
+      <div class="story-card">
+        <div class="chapter-no">07 — KONTEKS LAPANGAN</div>
+        <h2>Peta memberi pola. Berita dan foto memberi konteks.</h2>
+        <p>Catatan mengenai kayu ilegal, PETI, krisis air baku, banjir, dan longsor membantu memperkaya pembacaan wilayah. Kini dokumentasi lapangan juga ikut tampil di atas peta agar pembacaan visual terasa lebih hidup dan tidak hanya berhenti pada polygon.</p>
+        <div class="context-tags">
+          <span>Illegal logging</span><span>PETI</span><span>Krisis air</span><span>Banjir</span><span>Longsor</span><span>Foto lapangan</span>
+        </div>
+        <a href="#news-context" class="btn btn-dark btn-sm mt-3">Lihat sumber berita ↓</a>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-field" data-scene="field">
+      <div class="story-card field-card">
+        <div class="chapter-no">08 — TEMUAN LAPANGAN</div>
+        <h2>Dokumentasi lapangan diputar otomatis secara acak.</h2>
+        <p>Bagian ini menampilkan foto-foto lapangan pengguna dalam mode <strong>auto play random</strong>. Visual yang muncul meliputi kanal, bukaan lahan, batas hutan–planted, TBS, serta beberapa perspektif drone untuk memperkaya narasi story map.</p>
+        <div class="field-carousel">
+          <div class="field-carousel-media">
+            <img id="fieldSlideImage" src="" alt="Temuan lapangan Singkawang Timur">
+          </div>
+          <div class="field-carousel-body">
+            <div class="field-carousel-meta">
+              <span id="fieldSlideCategory">Temuan Lapangan</span>
+              <strong id="fieldSlideCounter">1 / {{ field_photos|length }}</strong>
+            </div>
+            <h3 id="fieldSlideTitle">Foto temuan lapangan</h3>
+            <p id="fieldSlideCaption">Dokumentasi lapangan akan diputar otomatis secara acak.</p>
+            <div class="field-carousel-actions">
+              <button class="btn btn-dark btn-sm" id="fieldShuffleBtn" type="button">Acak Sekarang</button>
+              <button class="btn btn-outline-dark btn-sm" id="fieldToggleBtn" type="button">Jeda Auto Play</button>
+            </div>
+          </div>
+        </div>
+        <div class="field-filter-wrap">
+          <div class="field-filter-title">Filter foto per kategori</div>
+          <div class="field-filter-toolbar" id="fieldFilterToolbar">
+            <button type="button" class="field-filter-btn active" data-filter="all">Semua</button>
+            <button type="button" class="field-filter-btn" data-filter="kanal">Kanal</button>
+            <button type="button" class="field-filter-btn" data-filter="bukaan_lahan">Bukaan Lahan</button>
+            <button type="button" class="field-filter-btn" data-filter="planted">Planted</button>
+            <button type="button" class="field-filter-btn" data-filter="drone">Drone</button>
+            <button type="button" class="field-filter-btn" data-filter="tepi_hutan">Tepi Hutan</button>
+          </div>
+        </div>
+        <div class="field-chip-list">
+          <span>Kanal & drainase</span>
+          <span>Bukaan lahan</span>
+          <span>Tepi hutan</span>
+          <span>Planted</span>
+          <span>Drone overview</span>
+          <span>TBS / aktivitas kebun</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="story-step" id="chapter-conclusion" data-scene="conclusion">
+      <div class="story-card conclusion-card">
+        <div class="chapter-no">09 — TEMUAN UTAMA</div>
+        <h2>Dari layer terpisah menjadi satu narasi lanskap.</h2>
+        <div class="finding-list">
+          <div><b>01</b><p>Forest yang terpetakan mencapai sekitar <strong>5,96 ribu ha</strong>.</p></div>
+          <div><b>02</b><p>Deforestasi tahunan tertinggi dalam data terjadi pada <strong>2023: ±505,01 ha</strong>.</p></div>
+          <div><b>03</b><p>Perkembangan planted tahunan tertinggi terjadi pada <strong>2025: ±738,63 ha</strong>.</p></div>
+          <div><b>04</b><p>Lokasi kasus berjarak sekitar <strong>6,80 km</strong> dari titik POD terdekat.</p></div>
+          <div><b>05</b><p>Temuan lapangan memperlihatkan adanya <strong>kanal, bukaan, akses kebun, serta batas hutan–planted</strong> yang penting untuk verifikasi lanjutan.</p></div>
+        </div>
+        <p class="story-note">Dashboard ini dirancang untuk membantu menentukan lokasi yang perlu diperiksa lebih lanjut melalui validasi data, citra, dokumen perizinan, dan observasi lapangan.</p>
+        <a href="{{ url_for('map_page') }}" class="btn btn-dark">Eksplorasi semua layer →</a>
+      </div>
+    </article>
+  </section>
+
+  <aside class="story-map-stage" aria-label="Peta yang mengikuti cerita">
+    <div id="storyMap"></div>
+    <div class="story-map-head">
+      <span id="storyChapterTag">01 / WILAYAH</span>
+      <strong id="storyMapTitle">Batas administrasi Singkawang Timur</strong>
+      <small id="storyMapSubtitle">5 kelurahan • 22.039,29 ha</small>
+    </div>
+    <div class="story-photo-spotlight compact" id="storyPhotoSpotlight" hidden>
+      <div class="story-photo-headbar">
+        <div class="story-photo-badge" id="storyPhotoSceneLabel">TEMUAN LAPANGAN</div>
+        <button type="button" class="story-panel-close" id="storyPhotoCloseBtn" aria-label="Tutup foto">×</button>
+      </div>
+      <div class="story-photo-frame"><img id="storySpotlightImage" src="" alt="Foto lapangan pada story map"></div>
+      <div class="story-photo-text">
+        <strong id="storySpotlightTitle">Foto lapangan</strong>
+        <p id="storySpotlightCaption">Dokumentasi lapangan akan tampil mengikuti bab yang sedang aktif.</p>
+      </div>
+      <div class="story-photo-tools">
+        <button type="button" id="storyPhotoShuffle" class="btn btn-light btn-sm">Acak foto</button>
+        <span id="storySpotlightCounter">1 / {{ field_photos|length }}</span>
+      </div>
+    </div>
+    <button type="button" class="story-photo-reopen" id="storyPhotoReopenBtn" hidden>📷 Tampilkan foto</button>
+
+    <div class="story-photo-gallery-wrap" id="storyPhotoGalleryWrap" hidden>
+      <div class="story-photo-gallery-head">
+        <div class="story-gallery-titleblock">
+          <strong>Galeri Thumbnail</strong><span id="activeFieldFilterLabel">Filter aktif: Semua</span>
+        </div>
+        <div class="story-gallery-actions">
+          <span>Klik thumbnail atau marker foto untuk membuka dokumentasi.</span>
+          <button type="button" class="story-panel-close gallery-close" id="storyGalleryCloseBtn" aria-label="Tutup galeri">×</button>
+        </div>
+      </div>
+      <div class="story-photo-gallery" id="storyPhotoGallery"></div>
+    </div>
+    <button type="button" class="story-gallery-reopen" id="storyGalleryReopenBtn" hidden>🖼 Tampilkan galeri</button>
+    <div class="story-map-legend" id="storyLegend"></div>
+    <div class="story-year-badge" id="storyYearBadge">CURRENT</div>
+  </aside>
+</main>
+
+<section id="news-context" class="story-news-section">
+  <div class="container">
+    <div class="section-label text-success-emphasis">SUMBER KONTEKS</div>
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-8"><h2 class="section-title text-white">Peristiwa yang membentuk konteks wilayah</h2></div>
+      <div class="col-lg-4"><p class="text-white-50 mb-0">Klik kartu untuk membuka sumber asli. Foto menggunakan metadata gambar dari media sumber jika tersedia.</p></div>
+    </div>
+    <div class="story-news-grid">
+      {% for item in news %}
+      <article class="story-news-card">
+        <a href="{{ item.url }}" target="_blank" rel="noopener" class="story-news-image-link">
+          {% if item.image %}
+          <img src="{{ item.image }}" alt="{{ item.title }}" onerror="this.src='{{ url_for('static', filename='img/news-placeholder.svg') }}'">
+          {% else %}
+          <img src="{{ url_for('static', filename='img/news-placeholder.jpeg') }}" alt="{{ item.title }}">
+          {% endif %}
+        </a>
+        <div class="story-news-body">
+          <div class="news-meta"><span>{{ item.category }}</span><time>{{ item.date }}</time></div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.summary }}</p>
+          <a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.source }} ↗</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="story-end">
+  <div class="container text-center">
+    <div class="section-label">LANJUTKAN ANALISIS</div>
+    <h2>Story selesai. Datanya tetap bisa dieksplorasi.</h2>
+    <p>Pindah ke peta interaktif untuk menyalakan/mematikan layer, memfilter tahun, mengubah transparansi, dan mengecek atribut setiap objek.</p>
+    <a href="{{ url_for('map_page') }}" class="btn btn-light btn-lg">Buka Peta Interaktif</a>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  window.BASEMAPS = {{ basemaps|tojson }};
+  window.FIELD_PHOTOS = {{ field_photos|tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/story.js') }}"></script>
+{% endblock %}

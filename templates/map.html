@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Peta Interaktif | Dashboard Story Singkawang Timur{% endblock %}
+{% block content %}
+<div class="map-page-shell">
+  <aside class="map-sidebar">
+    <div class="sidebar-scroll">
+      <div class="section-label">INTERACTIVE LANDSCAPE</div>
+      <h2 class="h4 mt-2">Peta Deforestasi Singkawang Timur</h2>
+      <p class="small text-secondary">Aktifkan layer, ubah tahun, atau pilih citra untuk membandingkan kondisi lanskap.</p>
+
+      <div class="map-stat-grid" id="mapStats"></div>
+
+      <div class="control-block">
+        <label class="form-label fw-semibold">Citra dasar</label>
+        <select id="basemapSelect" class="form-select form-select-sm"></select>
+      </div>
+
+      <div class="control-block">
+        <div class="d-flex justify-content-between align-items-center">
+          <label class="form-label fw-semibold mb-0">Filter tahun</label>
+          <span class="year-chip" id="yearLabel">Semua</span>
+        </div>
+        <input id="yearSlider" type="range" class="form-range mt-2" min="0" max="11" step="1" value="0">
+        <div class="d-flex gap-2">
+          <button id="playTimeline" class="btn btn-dark btn-sm flex-grow-1">▶ Putar</button>
+          <button id="resetTimeline" class="btn btn-outline-secondary btn-sm">Reset</button>
+        </div>
+      </div>
+
+      <div class="control-block">
+        <label class="form-label fw-semibold">Layer analisis</label>
+        <div id="layerToggles" class="layer-toggle-list"></div>
+      </div>
+
+      <div class="control-block">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label class="form-label fw-semibold mb-0">Transparansi overlay</label>
+          <span id="opacityValue" class="small">70%</span>
+        </div>
+        <input id="opacitySlider" type="range" class="form-range" min="20" max="100" value="70">
+      </div>
+
+      <div class="control-block">
+        <label class="form-label fw-semibold">Fokus cepat</label>
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-dark btn-sm focus-btn" data-focus="admin">Semua administrasi</button>
+          <button class="btn btn-outline-dark btn-sm focus-btn" data-focus="deforestasi">Deforestasi</button>
+          <button class="btn btn-outline-dark btn-sm focus-btn" data-focus="mill">Mill & POD</button>
+        </div>
+      </div>
+
+      <div class="alert alert-warning small mb-0">Layer buffer telah dikonversi dari EPSG:3395 ke EPSG:4326 agar tampil benar di Leaflet.</div>
+    </div>
+  </aside>
+
+  <section class="map-canvas-wrap">
+    <div class="map-topbar">
+      <div><strong id="mapContextTitle">Semua tahun</strong><div class="small text-secondary" id="mapContextSubtitle">Klik objek pada peta untuk melihat atribut.</div></div>
+      <div class="d-flex gap-2">
+        <button id="compare2015" class="btn btn-sm btn-outline-dark">2015</button>
+        <button id="compare2020" class="btn btn-sm btn-outline-dark">2020</button>
+        <button id="compare2023" class="btn btn-sm btn-outline-dark">2023</button>
+        <button id="compare2025" class="btn btn-sm btn-outline-dark">2025</button>
+        <button id="compareCurrent" class="btn btn-sm btn-dark">Current</button>
+      </div>
+    </div>
+    <div id="mainMap"></div>
+    <div class="map-legend" id="mapLegend"></div>
+  </section>
+</div>
+
+<section class="section-space bg-light-subtle">
+  <div class="container-fluid px-lg-5">
+    <div class="section-label">KONTEKS BERITA</div>
+    <h3 class="mb-4">Isu pendukung di sekitar lanskap Singkawang</h3>
+    <div class="row g-3">
+      {% for item in news %}
+      <div class="col-md-6 col-xl-3">
+        <a href="{{ item.url }}" target="_blank" rel="noopener" class="mini-news-card text-decoration-none">
+          {% if item.image %}
+          <img src="{{ item.image }}" alt="{{ item.title }}" onerror="this.src='{{ url_for('static', filename='img/news-placeholder.svg') }}'">
+          {% else %}
+          <img src="{{ url_for('static', filename='img/news-placeholder.svg') }}" alt="Berita">
+          {% endif %}
+          <div class="p-3"><small>{{ item.source }} • {{ item.category }}</small><h6 class="mt-1 mb-0">{{ item.title }}</h6></div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.BASEMAPS = {{ basemaps|tojson }};</script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %}

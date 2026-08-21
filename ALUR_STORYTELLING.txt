@@ -1,0 +1,42 @@
+ALUR STORYTELLING DASHBOARD SINGKAWANG TIMUR
+============================================
+
+01. LANDSCAPE OVERVIEW
+    Pertanyaan: Wilayah mana yang sedang kita baca?
+    Visual peta: Batas administrasi 5 kelurahan.
+    Pesan: Seluruh analisis berada dalam konteks Singkawang Timur.
+
+02. FOREST
+    Pertanyaan: Di mana tutupan forest masih terpetakan?
+    Visual peta: Administrasi + Forest.
+    Pesan: Forest menjadi kondisi acuan untuk membaca perubahan lanskap.
+
+03. DEFORESTASI
+    Pertanyaan: Kapan dan di mana perubahan terbesar muncul?
+    Visual peta: Deforestasi tahun 2023 + forest transparan.
+    Pesan: 2023 adalah tahun deforestasi tertinggi dalam data (±505,01 ha).
+
+04. PLANTED
+    Pertanyaan: Bagaimana perkembangan area planted?
+    Visual peta: Planted tahun 2025 + forest transparan.
+    Pesan: 2025 menjadi tahun planted tertinggi dalam data (±738,63 ha).
+
+05. CITRA MULTITEMPORAL
+    Pertanyaan: Bagaimana rupa lanskap berubah dari waktu ke waktu?
+    Visual peta: Wayback 2015 → 2020 → 2023 → 2025 → Google Current.
+    Pesan: Perubahan dapat diperiksa kembali menggunakan citra historis.
+
+06. MILL & POD
+    Pertanyaan: Seberapa dekat lokasi kasus dengan simpul rantai pasok?
+    Visual peta: Mill, POD, garis jarak, Buffer 50 km.
+    Pesan: POD 3 merupakan titik terdekat (±6,80 km).
+
+07. KONTEKS LAPANGAN
+    Pertanyaan: Isu apa yang ikut membentuk konteks wilayah?
+    Visual: Layer utama transparan + kartu berita asli.
+    Pesan: Illegal logging, PETI, krisis air, banjir dan longsor menjadi konteks, bukan bukti kausalitas polygon tertentu.
+
+08. TEMUAN UTAMA
+    Pertanyaan: Apa yang perlu diperiksa lebih lanjut?
+    Visual peta: Forest + Deforestasi + Planted + Mill/POD.
+    Pesan: Identifikasi area prioritas lalu verifikasi melalui citra, dokumen perizinan, dan observasi lapangan.

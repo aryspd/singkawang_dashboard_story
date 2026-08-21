@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Overview | Dashboard Story Singkawang Timur{% endblock %}
+{% block content %}
+<header class="hero-overview d-flex align-items-end">
+  <div class="container pb-5 position-relative z-2">
+    <div class="hero-kicker">LANDSCAPE OVERVIEW</div>
+    <h1 class="display-3 fw-bold text-white mt-2">Membaca perubahan lanskap<br>Singkawang Timur</h1>
+    <p class="lead text-white-50 col-lg-8">Menelusuri tutupan hutan, area planted, deforestasi, Mill/POD, dan isu lingkungan melalui data spasial serta citra multitemporal.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="#ringkasan" class="btn btn-light btn-lg">Jelajahi Data</a>
+      <a href="{{ url_for('map_page') }}" class="btn btn-outline-light btn-lg">Buka Peta Interaktif</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="ringkasan" class="section-space bg-light-subtle">
+  <div class="container">
+    <div class="section-label">01 — RINGKASAN WILAYAH</div>
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-8"><h2 class="section-title">Gambaran umum data yang dianalisis</h2></div>
+      <div class="col-lg-4"><p class="text-secondary mb-0">Seluruh angka di bawah dihitung dari file GeoJSON yang Anda unggah.</p></div>
+    </div>
+    <div class="row g-3" id="kpiCards"></div>
+  </div>
+</section>
+
+<section class="section-space">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7">
+        <div class="panel-card h-100 p-0 overflow-hidden">
+          <div class="p-4 pb-2 d-flex align-items-center justify-content-between">
+            <div>
+              <div class="section-label mb-1">02 — LANDSCAPE MAP</div>
+              <h3 class="mb-0">Pratinjau kondisi spasial</h3>
+            </div>
+            <a href="{{ url_for('map_page') }}" class="btn btn-sm btn-dark">Peta penuh</a>
+          </div>
+          <div id="overviewMap"></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="panel-card h-100">
+          <div class="section-label mb-2">INTERPRETASI AWAL</div>
+          <h3>Bagaimana lanskap dibaca?</h3>
+          <p class="text-secondary">Wilayah studi mencakup lima kelurahan di Singkawang Timur. Data forest, planted, dan deforestasi ditumpangtindihkan dengan lokasi Mill/POD dan radius analisis 50 km untuk melihat pola kedekatan spasial.</p>
+          <div id="insightList" class="mt-4"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space bg-light-subtle">
+  <div class="container">
+    <div class="section-label">03 — PERUBAHAN DARI WAKTU KE WAKTU</div>
+    <h2 class="section-title mb-4">Deforestasi dan perkembangan planted</h2>
+    <div class="row g-4">
+      <div class="col-lg-7"><div class="panel-card"><h5>Deforestasi per tahun</h5><canvas id="defChart" height="130"></canvas></div></div>
+      <div class="col-lg-5"><div class="panel-card"><h5>Planted berdasarkan actor</h5><canvas id="actorChart" height="190"></canvas></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space dark-section">
+  <div class="container">
+    <div class="section-label text-info-emphasis">04 — KONTEKS LAPANGAN</div>
+    <h2 class="section-title text-white">Berita dan isu yang mengiringi perubahan lanskap</h2>
+    <p class="text-white-50 col-lg-8">Kartu berita digunakan sebagai konteks, bukan sebagai bukti sebab-akibat. Gambar diambil dari metadata <code>og:image</code> sumber asli saat aplikasi memiliki akses internet.</p>
+    <div class="row g-4 mt-2">
+      {% for item in news %}
+      <div class="col-md-6 col-xl-4">
+        <article class="news-card h-100">
+          <div class="news-img-wrap">
+            {% if item.image %}
+            <img src="{{ item.image }}" class="news-img" alt="{{ item.title }}" onerror="this.src='{{ url_for('static', filename='img/news-placeholder.svg') }}'">
+            {% else %}
+            <img src="{{ url_for('static', filename='img/news-placeholder.svg') }}" class="news-img" alt="Placeholder berita">
+            {% endif %}
+          </div>
+          <div class="p-4">
+            <div class="d-flex justify-content-between gap-3 small mb-2"><span class="badge text-bg-light">{{ item.category }}</span><span class="text-secondary">{{ item.date }}</span></div>
+            <h5 class="text-white">{{ item.title }}</h5>
+            <p class="text-white-50 small">{{ item.summary }}</p>
+            <div class="small text-info mb-3">Sumber: {{ item.source }}</div>
+            <a class="btn btn-outline-light btn-sm" href="{{ item.url }}" target="_blank" rel="noopener">Buka sumber asli</a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+</main>
+{% endblock %}
+{% block scripts %}
+<script>window.BASEMAPS = {{ basemaps|tojson }};</script>
+<script src="{{ url_for('static', filename='js/overview.js') }}"></script>
+{% endblock %}

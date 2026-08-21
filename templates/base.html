@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard Story Deforestasi Singkawang Timur">
+  <title>{% block title %}Dashboard Story Singkawang Timur{% endblock %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top dashboard-nav">
+  <div class="container-fluid px-lg-4">
+    <a class="navbar-brand fw-bold" href="{{ url_for('story') }}">SINGKAWANG <span>LANDSCAPE STORY</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link {% if page == 'story' %}active{% endif %}" href="{{ url_for('story') }}">Story</a></li>
+        <li class="nav-item"><a class="nav-link {% if page == 'overview' %}active{% endif %}" href="{{ url_for('overview') }}">Ringkasan Data</a></li>
+        <li class="nav-item"><a class="nav-link {% if page == 'map' %}active{% endif %}" href="{{ url_for('map_page') }}">Peta Interaktif</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="footer-section py-4">
+  <div class="container d-flex flex-column flex-lg-row justify-content-between gap-2">
+    <div>Dashboard Story Deforestasi Singkawang Timur</div>
+    <small>Data: GeoJSON pengguna • Citra: Google Satellite & Esri Wayback • Berita: sumber asli masing-masing media</small>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

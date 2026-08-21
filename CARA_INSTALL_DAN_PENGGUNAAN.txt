@@ -1,0 +1,53 @@
+CARA CEPAT INSTALL & MENJALANKAN DASHBOARD STORYTELLING FLASK
+=============================================================
+
+WINDOWS - PALING MUDAH
+1. Ekstrak file ZIP.
+2. Pastikan Python 3.11 atau lebih baru sudah terinstall.
+3. Double-click: install_windows.bat
+4. Setelah instalasi selesai, double-click: run_windows.bat
+5. Browser akan membuka http://127.0.0.1:5000
+
+JIKA MENGGUNAKAN VS CODE
+1. Buka folder project di VS Code.
+2. Terminal > New Terminal.
+3. Jalankan:
+
+   python -m venv venv
+   venv\Scripts\activate.bat
+   pip install -r requirements.txt
+   python app.py
+
+HALAMAN APLIKASI
+- Storytelling    : http://127.0.0.1:5000/
+- Ringkasan Data  : http://127.0.0.1:5000/overview
+- Peta Interaktif : http://127.0.0.1:5000/map
+
+CARA MENGGUNAKAN STORYTELLING
+1. Buka halaman utama http://127.0.0.1:5000/
+2. Scroll ke bawah untuk mengikuti cerita.
+3. Peta di sisi kanan akan tetap menempel dan berubah otomatis sesuai bab.
+4. Bab 01 menampilkan batas administrasi.
+5. Bab 02 menampilkan Forest.
+6. Bab 03 memfokuskan Deforestasi tahun 2023.
+7. Bab 04 memfokuskan Planted tahun 2025.
+8. Bab 05 menyediakan citra Wayback 2015, 2020, 2023, 2025 dan Google Satellite Current.
+9. Klik "Putar citra otomatis" untuk replay perubahan citra.
+10. Bab 06 menampilkan Mill, POD, garis jarak, dan Buffer 50 km.
+11. Bab 07 menjelaskan konteks berita lapangan.
+12. Bab 08 merangkum temuan utama dan mengarahkan ke peta eksploratif.
+
+CARA PAKAI PETA INTERAKTIF
+1. Pilih citra: Google Satellite / Wayback 2015 / 2020 / 2023 / 2025.
+2. Aktifkan atau matikan layer melalui switch.
+3. Geser Filter Tahun untuk melihat Deforestasi dan Planted per tahun.
+4. Klik tombol Putar untuk auto replay tahun.
+5. Atur transparansi overlay untuk melihat citra satelit di bawah polygon.
+6. Klik polygon, titik Mill/POD, atau garis jarak untuk melihat atribut.
+7. Gunakan Fokus Cepat untuk zoom ke layer tertentu.
+
+CATATAN
+- Internet dibutuhkan untuk citra peta, Bootstrap, Leaflet, Chart.js, serta pengambilan sebagian gambar berita.
+- Gambar berita dicoba diambil dari og:image sumber asli; bila gagal digunakan placeholder/fallback.
+- Buffer 50 km sudah dikonversi ke EPSG:4326 agar kompatibel dengan Leaflet.
+- Kedekatan spasial Mill/POD dan deforestasi digunakan sebagai indikator eksplorasi, bukan bukti sebab-akibat.
