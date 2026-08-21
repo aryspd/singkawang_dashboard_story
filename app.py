@@ -10,7 +10,7 @@ from bs4 import BeautifulSoup
 from flask import Flask, jsonify, render_template, url_for
 
 BASE_DIR = Path(__file__).resolve().parent
-app = Flask(__name__)
+app = Flask(app.py)
 
 BASEMAPS = {
     "Google Satellite (Current)": {
